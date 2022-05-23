@@ -12,6 +12,20 @@ This repository contains a set of [ovirt-engine setup plugins](https://www.ovirt
 
 For fresh installation internally bundled Keycloak becomes the default SSO provider. However, if system administrator decides otherwise it is possible to fall back to legacy AAA configuration by rejecting Keycloak during `engine-setup` run. 
 
+### Use legacy AAA for fresh installation
+In order to use legacy AAA authentication please provide 'No' for the following `engine-setup` questions
+```
+          * Please note * : Keycloak is now deprecating AAA/JDBC authentication module.
+          It is highly recommended to install Keycloak based authentication.
+          Configure Keycloak on this host (Yes, No) [Yes]:
+          provided answer: no
+
+          Are you really sure not to install internal Keycloak based authentication?
+          AAA modules are being deprecated
+          Configure Keycloak on this host (Yes, No) [Yes]:
+          provided answer: no
+```
+
 ## Reconfiguration from Ovirt 4.5.1 and above
 
 In case when system administrator originally disabled internal Keycloak for Ovirt >= 4.5.1 and later decides to make a switch it is possible to do so. The trade off is that any existing AAA configuration will have to be migrated to Keycloak manually. 
@@ -32,6 +46,44 @@ In case system administrator decides to enable internally bundled Keycloak SSO t
 engine-setup --otopi-environment="OVESETUP_KEYCLOAK_CONFIG/adminPassword=str:CHANGE_ME OVESETUP_KEYCLOAK_CORE/enable=bool:True OVESETUP_KEYCLOAK_DB/newDatabase=bool:True" `
 ```
 3. To test the setup please login to AdministratorPanel using the admin username: `admin@ovirt` and provided password. For REST API access the full username with profile must be provided: `admin@ovirt@internalsso`. In order to login to Keycloak Administration Console please use `admin` and provided password (from the above).
+Additionally, the `engine-setup` output should contain a confirmation that Keycloak has been configured. 
+```
+          --== SUMMARY ==--                                                                                                          
+                                                                                                                                     
+[ INFO  ] Starting service: grafana-server                                                                                          
+[ INFO  ] Starting dwh service                                                                                                      
+[ INFO  ] Starting Grafana service                                                                                                  
+[ INFO  ] Restarting ovirt-vmconsole proxy service                                                                                  
+          Please use the user 'admin' and password specified in order to login to Keycloak admin console           
+          Please use the user 'admin@ovirt' and password specified in order to login using Keycloak SSO                              
+          Web access is enabled at:                                                                                                 
+              http://dev2.dom:80/ovirt-engine                                                                                       
+              https://dev2.dom:443/ovirt-engine                                                                                     
+          Internal CA fingerprint: SHA256: 4E:A7:F0:71:92:A1:7B:C0:37:2C:4D:DF:86:2D:70:94:E3:7B:DC:FA:0F:44:00:F3:81:E4:35:83:3C:E0:
+DF:8F                                                                                                                               
+          SSH fingerprint: SHA256:3gsIvHFk+irCRfmtSXbDSOdXYjgGVgoxTMUteBJ/nv0                                                       
+[ INFO  ] Starting engine service                                
+[WARNING] Less than 16384MB of memory is available                                                                                  
+          Web access for grafana is enabled at:                                                                                     
+              https://dev2.dom/ovirt-engine-grafana/                                                                                
+          Please run the following command on the engine machine dev2.dom, for SSO to work:                                         
+          systemctl restart ovirt-engine                                                                                            
+          Keycloak database resources:                                                     
+              Database name:      ovirt_engine_keycloak_20220519111841                 
+              Database user name: ovirt_engine_keycloak_20220519111841 
+                                                           
+          --== END OF SUMMARY ==--                                              
+                                                                                       
+[ INFO  ] Restarting httpd                                                  
+[ INFO  ] Start with setting up Keycloak for Ovirt Engine                                                
+[ INFO  ] Done with setting up Keycloak for Ovirt Engine                                        
+[ INFO  ] Stage: Clean up                                                                                                            
+          Log file is located at /var/log/ovirt-engine/setup/ovirt-engine-setup-20220519111823-q89zni.log
+[ INFO  ] Generating answer file '/var/lib/ovirt-engine/setup/answers/20220519112026-setup.conf'                                     
+[ INFO  ] Stage: Pre-termination                                                                                                     
+[ INFO  ] Stage: Termination                                                           
+[ INFO  ] Execution of setup completed successfully                                                                                  
+```
 
 # Current limitations
 

@@ -33,6 +33,18 @@ engine-setup --otopi-environment="OVESETUP_KEYCLOAK_CONFIG/adminPassword=str:CHA
 ```
 3. To test the setup please login to AdministratorPanel using the admin username: `admin@ovirt` and provided password. For REST API access the full username with profile must be provided: `admin@ovirt@internalsso`. In order to login to Keycloak Administration Console please use `admin` and provided password (from the above).
 
+# Current limitations
+
+## Fallback
+There is no automated fallback script from internal Keycloak to legacy AAA modules. However, this can be done manually if needed but it is not recommended
+
+## Remote hosts 
+In case the Grafana (for Monitoring Portal) is configured to run on a separate host (different from where Ovirt Engine is deployed) the SSO  will not work out-of-the-box. Relevant configuration in `/etc/grafana/grafana.ini` must be updated. However, it would be still possible to login using grafana bootstrap admin user.
+
+## No automated migration for either AAA JDBC or AAA LDAP
+Currently we do not have any automation to help migrating existing AAA environments. Feel free to file bugzilla requests or GitHub issues if needed.
+
+
 
  
 

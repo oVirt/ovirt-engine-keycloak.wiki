@@ -29,13 +29,16 @@ In order to use legacy AAA authentication please provide 'No' for the following 
 ## Reconfiguration from Ovirt 4.5.1 and above
 
 In case when system administrator originally disabled internal Keycloak for Ovirt >= 4.5.1 and later decides to make a switch it is possible to do so. The trade off is that any existing AAA configuration will have to be migrated to Keycloak manually. 
-In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure)
+In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure).
 
 
 ## Upgrade from existing Ovirt Engine installations (Ovirt <= 4.5.0)
 
 When upgrading the existing Ovirt installations(to Ovirt >= 4.5.1), due to backward compatibility, Ovirt AAA configuration is the preferred solution. There will be no Keycloak related questions during engine-setup execution. System administrators can decide, whether to migrate manually as documented [here](https://www.ovirt.org/documentation/administration_guide/index.html#Configuring_Red_Hat_SSO), or keep using their existing setup. At current time there are no automatic migration from AAA JDBC or AAA LDAP to internally bundled Keycloak. 
-In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure)
+In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure).
+
+## Development environment
+Keycloak is not supposed to be installed and configured on development environment.
 
 ## Internal Keycloak activation procedure
 

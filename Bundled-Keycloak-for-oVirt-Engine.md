@@ -4,11 +4,11 @@
 *This site is under construction. Please treat it as ALPHA version. Any comments & reviews are welcomed!*
 ***
 
-This repository contains a set of [ovirt-engine setup plugins](https://www.ovirt.org/develop/developer-guide/engine/engine-setup.html) that allow to install and setup [Keycloak overlay](https://www.keycloak.org/docs/latest/server_installation/#installing-the-software) package as internal Single-Sign-On (SSO) provider for Ovirt Engine, thus deprecating Ovirt Engine's [AAA](https://www.ovirt.org/documentation/administration_guide/index.html#chap-Users_and_Roles). In addition, [Ovirt Provider OVN](https://github.com/oVirt/ovirt-provider-ovn)  and [Grafana / Monitoring Portal](https://www.ovirt.org/documentation/administration_guide/index.html#using-data-warehouse-and-grafana-to-monitor-ovirt) are being reconfigured to use Keycloak SSO as well.
+This repository contains a set of [ovirt-engine setup plugins](https://www.ovirt.org/develop/developer-guide/engine/engine-setup.html) that allow to install and setup [Keycloak overlay](https://www.keycloak.org/docs/latest/server_installation/#installing-the-software) package as internal Single-Sign-On (SSO) provider for oVirt Engine, thus deprecating oVirt Engine's [AAA](https://www.ovirt.org/documentation/administration_guide/index.html#chap-Users_and_Roles). In addition, [oVirt Provider OVN](https://github.com/oVirt/ovirt-provider-ovn)  and [Grafana / Monitoring Portal](https://www.ovirt.org/documentation/administration_guide/index.html#using-data-warehouse-and-grafana-to-monitor-ovirt) are being reconfigured to use Keycloak SSO as well.
 
 # Usage scenarios and current limitations
 
-## Fresh (default) installation of Ovirt 4.5.1 and above.
+## Fresh (default) installation of oVirt 4.5.1 and above.
 
 For fresh installation internally bundled Keycloak becomes the default SSO provider. However, if system administrator decides otherwise it is possible to fall back to legacy AAA configuration by rejecting Keycloak during `engine-setup` run. 
 
@@ -26,15 +26,15 @@ In order to use legacy AAA authentication please provide 'No' for the following 
           provided answer: no
 ```
 
-## Reconfiguration from Ovirt 4.5.1 and above
+## Reconfiguration from oVirt 4.5.1 and above
 
-In case when system administrator originally disabled internal Keycloak for Ovirt >= 4.5.1 and later decides to make a switch it is possible to do so. The trade off is that any existing AAA configuration will have to be migrated to Keycloak manually. 
+In case when system administrator originally disabled internal Keycloak for oVirt >= 4.5.1 and later decides to make a switch it is possible to do so. The trade off is that any existing AAA configuration will have to be migrated to Keycloak manually. 
 In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure).
 
 
-## Upgrade from existing Ovirt Engine installations (Ovirt <= 4.5.0)
+## Upgrade from existing Ovirt Engine installations (oVirt <= 4.5.0)
 
-When upgrading the existing Ovirt installations(to Ovirt >= 4.5.1), due to backward compatibility, Ovirt AAA configuration is the preferred solution. There will be no Keycloak related questions during engine-setup execution. System administrators can decide, whether to migrate manually as documented [here](https://www.ovirt.org/documentation/administration_guide/index.html#Configuring_Red_Hat_SSO), or keep using their existing setup. At current time there are no automatic migration from AAA JDBC or AAA LDAP to internally bundled Keycloak. 
+When upgrading the existing oVirt installations(to oVirt >= 4.5.1), due to backward compatibility, oVirt AAA configuration is the preferred solution. There will be no Keycloak related questions during engine-setup execution. System administrators can decide, whether to migrate manually as documented [here](https://www.ovirt.org/documentation/administration_guide/index.html#Configuring_Red_Hat_SSO), or keep using their existing setup. At current time there are no automatic migration from AAA JDBC or AAA LDAP to internally bundled Keycloak. 
 In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure).
 
 ## Development environment
@@ -96,7 +96,7 @@ DF:8F
 There is no automated fallback script from internal Keycloak to legacy AAA modules. However, this can be done manually if needed but it is not recommended
 
 ## Remote hosts 
-In case the Grafana (for Monitoring Portal) is configured to run on a separate host (different from where Ovirt Engine is deployed) the SSO  will not work out-of-the-box. Relevant configuration in `/etc/grafana/grafana.ini` must be updated. However, it would be still possible to login using grafana bootstrap admin user.
+In case the Grafana (for Monitoring Portal) is configured to run on a separate host (different from where oVirt Engine is deployed) the SSO  will not work out-of-the-box. Relevant configuration in `/etc/grafana/grafana.ini` must be updated. However, it would be still possible to login using grafana bootstrap admin user.
 
 ## No automated migration for either AAA JDBC or AAA LDAP
 Currently we do not have any automation to help migrating existing AAA environments. Feel free to file bugzilla requests or GitHub issues if needed.

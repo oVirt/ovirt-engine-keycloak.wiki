@@ -32,7 +32,7 @@ In case when system administrator originally disabled internal Keycloak for oVir
 In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure).
 
 
-## Upgrade from existing Ovirt Engine installations (oVirt <= 4.5.0)
+## Upgrade from existing oVirt Engine installations (oVirt <= 4.5.0)
 
 When upgrading the existing oVirt installations(to oVirt >= 4.5.1), due to backward compatibility, oVirt AAA configuration is the preferred solution. There will be no Keycloak related questions during engine-setup execution. System administrators can decide, whether to migrate manually as documented [here](https://www.ovirt.org/documentation/administration_guide/index.html#Configuring_Red_Hat_SSO), or keep using their existing setup. At current time there are no automatic migration from AAA JDBC or AAA LDAP to internally bundled Keycloak. 
 In order to activate internal Keycloak please see the [activation procedure](#Internal-Keycloak-activation-procedure).

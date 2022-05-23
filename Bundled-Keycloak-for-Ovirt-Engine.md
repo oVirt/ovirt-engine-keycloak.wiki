@@ -4,7 +4,7 @@
 *This site is under construction. Please treat it as ALPHA version. Any comments & reviews are welcomed!*
 ***
 
-This repository contains a set of [ovirt-engine setup plugins](https://www.ovirt.org/develop/developer-guide/engine/engine-setup.html) that allow to install and setup [Keycloak overlay](https://www.keycloak.org/docs/latest/server_installation/#installing-the-software) package as internal Single-Sign-On (SSO) provider for Ovirt Engine, thus deprecating Ovirt Engine's [AAA](https://www.ovirt.org/documentation/administration_guide/index.html#chap-Users_and_Roles). In addition, Ovirt Provider OVN  and Grafana(Monitoring Portal) are being reconfigured to use Keycloak SSO as well.
+This repository contains a set of [ovirt-engine setup plugins](https://www.ovirt.org/develop/developer-guide/engine/engine-setup.html) that allow to install and setup [Keycloak overlay](https://www.keycloak.org/docs/latest/server_installation/#installing-the-software) package as internal Single-Sign-On (SSO) provider for Ovirt Engine, thus deprecating Ovirt Engine's [AAA](https://www.ovirt.org/documentation/administration_guide/index.html#chap-Users_and_Roles). In addition, [Ovirt Provider OVN](https://github.com/oVirt/ovirt-provider-ovn)  and [Grafana / Monitoring Portal](https://www.ovirt.org/documentation/administration_guide/index.html#using-data-warehouse-and-grafana-to-monitor-ovirt) are being reconfigured to use Keycloak SSO as well.
 
 # Usage scenarios and current limitations
 
